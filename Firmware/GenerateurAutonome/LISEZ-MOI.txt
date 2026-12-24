@@ -1,0 +1,19 @@
+AntennaDrive 12V — Générateur de firmware ATtiny85
+
+Windows x64
+Lancez AntennaDrive.exe. Le compilateur et le source C sont intégrés
+à l’exécutable. La compilation est hors ligne dès le premier lancement.
+L’exécutable AntennaDrive.exe est fourni sans signature.
+Les licences et sources de la chaîne sont listées dans SOURCES-WINDOWS.txt.
+
+Linux x64
+Extrayez l’archive entière. Lancez AntennaDrive depuis le dossier extrait
+(./AntennaDrive depuis un terminal dans ce dossier). Gardez ensemble les
+dossiers _internal, avr-tools et le fichier antenne_banc_5A.c.
+Le paquet est construit sur Ubuntu 22.04 (glibc 2.35).
+
+Choisissez les courants d’arrêt, la durée de dépassement continu et
+les temps de secours, puis cliquez sur « Générer le fichier HEX… ».
+Les deux repères de fonctionnement servent à comparer les réglages.
+
+L’USBasp et AVRDUDE servent ensuite à programmer l’ATtiny85.

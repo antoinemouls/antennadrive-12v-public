@@ -1,0 +1,106 @@
+name: Générateur autonome
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "Firmware/GenerateurAutonome/**"
+      - "Firmware/antenne_banc_5A.c"
+      - "Firmware/antenne_banc_5A.hex"
+      - ".github/workflows/generateur-autonome.yml"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  paquet:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-latest
+            name: Windows-x64
+            extension: zip
+          - runner: ubuntu-22.04
+            name: Linux-x64
+            extension: tar.gz
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 75
+    steps:
+      - name: Déterminer la version
+        id: version
+        shell: pwsh
+        run: |
+          $version = '0.0.0'
+          if ($env:GITHUB_REF -cmatch '^refs/tags/v((?:0|[1-9][0-9]{0,4})(?:\.(?:0|[1-9][0-9]{0,4})){2})$') {
+            $version = $Matches[1]
+          }
+          "value=$version" >> $env:GITHUB_OUTPUT
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12.10"
+      - name: Préparer le test graphique Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth tk
+      - name: Installer l’outil d’empaquetage
+        run: python -m pip install PyInstaller==6.22.3
+      - name: Construire et vérifier le paquet autonome
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.value }}
+        shell: pwsh
+        run: python Firmware/GenerateurAutonome/emballer.py sortie $env:RELEASE_VERSION
+      - name: Vérifier le moteur embarqué et comparer le HEX à celui de la Celica
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $runtime = 'sortie/Compilateur WebAssembly/node.exe'
+          $signature = Get-AuthenticodeSignature -LiteralPath $runtime
+          if ($signature.Status -ne 'Valid' -or
+              $signature.SignerCertificate.Subject -notmatch 'OpenJS Foundation') {
+            throw 'Signature du moteur Node.js invalide.'
+          }
+          npm install --prefix sortie/simulateur --no-save --ignore-scripts avr8js@0.21.1
+          if ($LASTEXITCODE) { throw 'Échec de préparation du simulateur AVR.' }
+          node Firmware/GenerateurAutonome/comparer_hex.cjs `
+            './sortie/simulateur/node_modules/avr8js' Firmware/antenne_banc_5A.hex `
+            'sortie/Essai avec espaces/defaut.hex'
+          if ($LASTEXITCODE) { throw 'Comportement du HEX embarqué différent en simulation.' }
+      - name: Vérifier les métadonnées Windows
+        if: runner.os == 'Windows'
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.value }}
+        shell: pwsh
+        run: |
+          $exe = Get-Item -LiteralPath 'sortie/Application portable/AntennaDrive/AntennaDrive.exe'
+          $info = $exe.VersionInfo
+          if ($info.ProductName -cne 'AntennaDrive 12V' -or
+              $info.ProductVersion -cne $env:RELEASE_VERSION -or
+              $info.FileVersion -cne $env:RELEASE_VERSION) {
+            throw 'Métadonnées Windows inattendues.'
+          }
+          $zip = [IO.Compression.ZipFile]::OpenRead((Join-Path $PWD 'sortie/AntennaDrive-Windows-x64.zip'))
+          try {
+            if (!$zip.GetEntry('AntennaDrive/AntennaDrive.exe')) { throw 'Lanceur absent du ZIP publié.' }
+          } finally {
+            $zip.Dispose()
+          }
+      - name: Déposer l’archive
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: AntennaDrive-${{ matrix.name }}
+          path: sortie/AntennaDrive-${{ matrix.name }}.${{ matrix.extension }}
+          if-no-files-found: error
+      - name: Déposer l’EXE Windows seul
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          archive: false
+          path: sortie/Application portable/AntennaDrive/AntennaDrive.exe
+          if-no-files-found: error

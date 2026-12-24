@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="467" viewBox="0 0 800 467" role="img" aria-labelledby="titre description">
+<title id="titre">Branchement USBasp sur ATtiny85, vue de dessus</title>
+<desc id="description">USBasp ISP 6 broches vers ATtiny85 DIP8 : MISO 1 vers 6, VCC 2 vers 8, SCK 3 vers 7, MOSI 4 vers 5, RESET 5 vers 1 et GND 6 vers 4. Encoche en haut.</desc>
+<g font-family="Arial, sans-serif">
+<rect x="0" y="0" width="800" height="467" rx="18" fill="#eef3f8"/>
+<text x="400" y="35" text-anchor="middle" dominant-baseline="central" fill="#172539" font-size="28" font-weight="700">Branchement USBasp → ATtiny85</text>
+<text x="400" y="69" text-anchor="middle" dominant-baseline="central" fill="#172539" font-size="17" font-weight="400">DIP8 vu de dessus · broche 1 en haut à gauche</text>
+<rect x="317" y="114" width="166" height="224" rx="14" fill="#263448"/>
+<path d="M383 114a17 17 0 0 0 34 0Z" fill="#eef3f8"/>
+<text x="400" y="96.5" text-anchor="middle" dominant-baseline="central" fill="#172539" font-size="14" font-weight="400">Encoche</text>
+<rect x="330" y="129" width="8" height="8" rx="4" fill="#ffffff"/>
+<text x="400" y="217" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-size="22" font-weight="700">ATtiny85</text>
+<text x="400" y="244.5" text-anchor="middle" dominant-baseline="central" fill="#dbe6f5" font-size="15" font-weight="400">DIP8</text>
+<rect x="224" y="155" width="63" height="3" rx="0" fill="#9a3516"/>
+<rect x="287" y="142" width="30" height="29" rx="3" fill="#d4dfeb"/>
+<text x="302" y="156.5" text-anchor="middle" dominant-baseline="central" fill="#172539" font-size="15" font-weight="700">1</text>
+<text x="134" y="156.5" text-anchor="middle" dominant-baseline="central" fill="#9a3516" font-size="17" font-weight="700">USBasp 5 · RESET</text>
+<rect x="287" y="191" width="30" height="29" rx="3" fill="#d4dfeb"/>
+<text x="302" y="205.5" text-anchor="middle" dominant-baseline="central" fill="#172539" font-size="15" font-weight="700">2</text>
+<text x="134" y="205.5" text-anchor="middle" dominant-baseline="central" fill="#526071" font-size="17" font-weight="400">Libre</text>
+<rect x="287" y="240" width="30" height="29" rx="3" fill="#d4dfeb"/>
+<text x="302" y="254.5" text-anchor="middle" dominant-baseline="central" fill="#172539" font-size="15" font-weight="700">3</text>
+<text x="134" y="254.5" text-anchor="middle" dominant-baseline="central" fill="#526071" font-size="17" font-weight="400">Libre</text>
+<rect x="224" y="302" width="63" height="3" rx="0" fill="#343c48"/>
+<rect x="287" y="289" width="30" height="29" rx="3" fill="#d4dfeb"/>
+<text x="302" y="303.5" text-anchor="middle" dominant-baseline="central" fill="#172539" font-size="15" font-weight="700">4</text>
+<text x="134" y="303.5" text-anchor="middle" dominant-baseline="central" fill="#343c48" font-size="17" font-weight="700">USBasp 6 · GND</text>
+<rect x="513" y="155" width="63" height="3" rx="0" fill="#a52236"/>
+<rect x="483" y="142" width="30" height="29" rx="3" fill="#d4dfeb"/>
+<text x="498" y="156.5" text-anchor="middle" dominant-baseline="central" fill="#172539" font-size="15" font-weight="700">8</text>
+<text x="666" y="156.5" text-anchor="middle" dominant-baseline="central" fill="#a52236" font-size="17" font-weight="700">USBasp 2 · VCC</text>
+<rect x="513" y="204" width="63" height="3" rx="0" fill="#5536a2"/>
+<rect x="483" y="191" width="30" height="29" rx="3" fill="#d4dfeb"/>
+<text x="498" y="205.5" text-anchor="middle" dominant-baseline="central" fill="#172539" font-size="15" font-weight="700">7</text>
+<text x="666" y="205.5" text-anchor="middle" dominant-baseline="central" fill="#5536a2" font-size="17" font-weight="700">USBasp 3 · SCK</text>
+<rect x="513" y="253" width="63" height="3" rx="0" fill="#175c8f"/>
+<rect x="483" y="240" width="30" height="29" rx="3" fill="#d4dfeb"/>
+<text x="498" y="254.5" text-anchor="middle" dominant-baseline="central" fill="#172539" font-size="15" font-weight="700">6</text>
+<text x="666" y="254.5" text-anchor="middle" dominant-baseline="central" fill="#175c8f" font-size="17" font-weight="700">USBasp 1 · MISO</text>
+<rect x="513" y="302" width="63" height="3" rx="0" fill="#146642"/>
+<rect x="483" y="289" width="30" height="29" rx="3" fill="#d4dfeb"/>
+<text x="498" y="303.5" text-anchor="middle" dominant-baseline="central" fill="#172539" font-size="15" font-weight="700">5</text>
+<text x="666" y="303.5" text-anchor="middle" dominant-baseline="central" fill="#146642" font-size="17" font-weight="700">USBasp 4 · MOSI</text>
+<rect x="24" y="355" width="752" height="88" rx="12" fill="#ffffff"/>
+<text x="400" y="377" text-anchor="middle" dominant-baseline="central" fill="#172539" font-size="16" font-weight="700">Numéros du connecteur USBasp ISP 6 broches (2 × 3)</text>
+<text x="400" y="402.5" text-anchor="middle" dominant-baseline="central" fill="#172539" font-size="16" font-weight="400">1 MISO   ·   2 VCC   ·   3 SCK   ·   4 MOSI   ·   5 RESET   ·   6 GND</text>
+<text x="400" y="425" text-anchor="middle" dominant-baseline="central" fill="#172539" font-size="13" font-weight="400">Repère la broche 1 sur ton adaptateur avant de brancher les fils.</text>
+</g>
+</svg>

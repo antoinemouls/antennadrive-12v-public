@@ -1,0 +1,15 @@
+Chaîne AVR intégrée à AntennaDrive pour Windows
+
+Le paquet redistribue GCC 15.2.0, GNU Binutils 2.45 et avr-libc 2.2.1
+en WebAssembly, profil avr-gcc-15.2.0-pcbkit-4 de PCBKit. Le SDK est
+réduit aux en-têtes et bibliothèques nécessaires pour l’ATtiny85.
+Sources correspondantes, archives amont et notices de la version exacte
+https://github.com/pcbkit-io/toolchain/releases/tag/avr-gcc-15.2.0-pcbkit-4
+Recette de construction
+https://github.com/pcbkit-io/toolchain/tree/avr-gcc-15.2.0-pcbkit-4/avr
+
+Le moteur Node.js 22.23.1 x64 est le binaire Windows officiel intact.
+https://nodejs.org/dist/v22.23.1/
+https://nodejs.org/dist/v22.23.1/node-v22.23.1.tar.gz
+
+Les textes de licence figurent dans le dossier Licences de l’archive.
