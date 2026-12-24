@@ -90,9 +90,9 @@ For the ANT test, disconnect the USBasp after flashing, then power the board thr
 
 ## Generate custom firmware
 
-Open **Releases** on the repository and select **v1.2.1**.
+Download the generator from [release v1.2.1](https://github.com/alexm931/antennadrive-12v-public/releases/tag/v1.2.1).
 
-1. **Windows x64** · Download `AntennaDrive.exe` or `AntennaDrive-Windows-x64.zip`, which includes the licenses. If you download the ZIP, extract it before starting the EXE. The generator includes the C source and **AVR-GCC 15.2.0** in WebAssembly and works offline.
+1. **Windows x64** · Download [AntennaDrive.exe](https://github.com/alexm931/antennadrive-12v-public/releases/download/v1.2.1/AntennaDrive.exe) or [AntennaDrive-Windows-x64.zip](https://github.com/alexm931/antennadrive-12v-public/releases/download/v1.2.1/AntennaDrive-Windows-x64.zip), which includes the licenses. If you download the ZIP, extract it before starting the EXE. The generator includes the C source and **AVR-GCC 15.2.0** in WebAssembly and works offline.
 
    **The EXE is unsigned.** Before running it, compare its SHA-256 hash with the one in the release notes. Open PowerShell in the folder containing the EXE.
 
@@ -102,7 +102,7 @@ Open **Releases** on the repository and select **v1.2.1**.
 
    If the hash matches and SmartScreen displays “Windows protected your PC,” choose **More info**, then **Run anyway** if Windows offers it. Stop if Smart App Control blocks the application or Defender reports a threat. [Microsoft SmartScreen documentation](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation)
 
-2. **Linux x64** · Download and extract `AntennaDrive-Linux-x64.tar.gz`. Keep `AntennaDrive`, `_internal`, `avr-tools`, and `antenne_banc_5A.c` together. Run `./AntennaDrive` in a graphical session. The package is built on Ubuntu 22.04 x64.
+2. **Linux x64** · Download and extract [AntennaDrive-Linux-x64.tar.gz](https://github.com/alexm931/antennadrive-12v-public/releases/download/v1.2.1/AntennaDrive-Linux-x64.tar.gz). Keep `AntennaDrive`, `_internal`, `avr-tools`, and `antenne_banc_5A.c` together. Run `./AntennaDrive` in a graphical session. The package is built on Ubuntu 22.04 x64.
 3. Enter the settings and click **Générer le fichier HEX…** (Generate HEX file). After compilation, **Enregistrer le firmware** (Save firmware) lets you choose the file name and destination. The generator needs no separate compiler, Arduino IDE, or programmer to create the file.
 4. Use a USBasp and [AVRDUDE](#flash-a-local-hex-file-on-windows) to write the saved HEX to the ATtiny85.
 
